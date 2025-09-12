@@ -3,10 +3,7 @@ package com.itheima.controller;
 import com.itheima.domain.User;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -134,7 +131,7 @@ public class UserController {
         return user;
     }*/
 
-    //响应PoJo集合对象
+    /*//响应PoJo集合对象
     @RequestMapping("/toJsonList")
     @ResponseBody //设置当前控制器返回值作为响应体，写在类上，该类的所有方法都有该注解功能
     public List<User> toJsonList(){
@@ -152,5 +149,46 @@ public class UserController {
         userList.add(user2);
 
         return userList;
+    }*/
+
+    //RestFul入门案例
+  /*  //设置当前请求方法为POST，表示REST风格中的添加操作
+    @RequestMapping(value = "/users",method = RequestMethod.POST)
+    @ResponseBody
+    public String save(){
+        System.out.println("user save ..");
+        return "{module':'user save'}";
+    }*/
+
+    /*//设置当前请求方法为DELETE，表示REST风格中的删除操作
+    @RequestMapping(value = "/users/{id}/{name}",method = RequestMethod.DELETE)
+    @ResponseBody
+    public String delete(@PathVariable Integer id,@PathVariable String name) {
+        System.out.println("user delete..." + id+","+name);
+        return "{'module':'user delete'}";
+    }*/
+
+    /*//设置当前请求方法为PUT，表示REST风格中的修改操作
+    @RequestMapping(value = "/users",method = RequestMethod.PUT)
+    @ResponseBody
+    public String update(@RequestBody User user){
+        System.out.println("user update ..."+user);
+        return "{'module':'user update'}";
+    }*/
+
+    /*//设置当前请求方法为GET，表示REST风格中的查询操作
+    @RequestMapping(value = "/users/{id}",method = RequestMethod.GET)
+    @ResponseBody
+    public String getById(@PathVariable Integer id){
+        System.out.println("user getById ..."+id);
+        return "{'module':user getById'}";
+    }*/
+
+    //设置当前请求方法为GET，表示REST风格中的查询操作
+    @RequestMapping(value = "/users",method = RequestMethod.GET)
+    @ResponseBody
+    public String getAll(){
+        System.out.println("user getAll ...");
+        return "{'module':'user getAll'}";
     }
 }

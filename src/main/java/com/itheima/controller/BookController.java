@@ -1,19 +1,48 @@
 /*
 package com.itheima.controller;
 
+import com.itheima.domain.Book;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequestMapping("/book")
+//@RequestMapping("/book")
 public class BookController {
 
-    @RequestMapping("/save")
+    //RestFul入门案例
+    @RequestMapping(value = "/books",method = RequestMethod.POST)
     @ResponseBody
-    public String save(){
-        System.out.println("book save ...");
-        return "{'module':book save'}";
+    public String save(@RequestBody Book book){
+        System.out.println("book save ..."+book);
+        return "{'module':'book save'}";
+    }
+
+    @RequestMapping(value = "/books/{id}",method = RequestMethod.DELETE)
+    @ResponseBody
+    public String delete(@PathVariable Integer id){
+        System.out.println("book delete ..."+id);
+        return "{'module':'book delete'}";
+    }
+
+    @RequestMapping(value = "/books",method = RequestMethod.PUT)
+    @ResponseBody
+    public String update(@RequestBody Book book){
+        System.out.println("book update ..."+book);
+        return "{'module':'book update'}";
+    }
+
+    @RequestMapping(value = "/books/{id}",method = RequestMethod.GET)
+    @ResponseBody
+    public String getById(@PathVariable Integer id){
+        System.out.println("book getById ..."+id);
+        return "{'module':'book getById'}";
+    }
+
+    @RequestMapping(value = "/books",method = RequestMethod.GET)
+    @ResponseBody
+    public String getAll(){
+        System.out.println("book getAll ...");
+        return "{'module':'book getAll'}";
     }
 }
 */
