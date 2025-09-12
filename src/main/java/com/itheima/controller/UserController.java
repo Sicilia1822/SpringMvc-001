@@ -184,11 +184,11 @@ public class UserController {
         return "{'module':user getById'}";
     }*/
 
-    //设置当前请求方法为GET，表示REST风格中的查询操作
+   /* //设置当前请求方法为GET，表示REST风格中的查询操作
     @RequestMapping(value = "/users",method = RequestMethod.GET)
     @ResponseBody
     public String getAll(){
         System.out.println("user getAll ...");
         return "{'module':'user getAll'}";
-    }
+    }*/
 }
