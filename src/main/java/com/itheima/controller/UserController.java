@@ -1,13 +1,16 @@
 package com.itheima.controller;
 
 import com.itheima.domain.User;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
 
 @Controller//设定SpringMvc的核心控制器bean
@@ -74,7 +77,7 @@ public class UserController {
         return "{'module':'array param'}";
     }*/
 
-    //集合参数：同名请求参数可以使用@RequestParam注解映射到对应名称集合对象中作为数据
+    /*//集合参数：同名请求参数可以使用@RequestParam注解映射到对应名称集合对象中作为数据
     //注意：集合保存普通参数：请求参数名与形参集合对象名相同且请求参数为多个，@RequestParam绑定参数关系
     //对于简单数据类型使用数组比集合简单点
     @RequestMapping("/listParam")
@@ -82,6 +85,72 @@ public class UserController {
     public String listParam(@RequestParam List<String> likes){
         System.out.println("集合参数传递 likes ==> "+likes);
         return "{'module':'list param'}";
-    }
+    }*/
 
+    /*//使用@RequestBody注解将外部传递的json数组数据映射到形参的集合对象中作为数据
+    @RequestMapping("/listParamForJson")
+    @ResponseBody
+    public String listParamForJson(@RequestBody List<String> likes){
+        System.out.println("list common(json) 参数传递 list ==> "+likes);
+        return "{'module':'list common for json param'}";
+    }*/
+
+   /* //Json对象数据
+    @RequestMapping("/pojoParamForJson")
+    @ResponseBody
+    public String pojoParamForJson(@RequestBody User user){
+        System.out.println("pojo(json) 参数传递 user ==> "+user);
+        return "{'module':'pojo for json param'}";
+    }*/
+
+   /* //JSON对象数组
+    @RequestMapping("/listPojoParamForJson")
+    @ResponseBody
+    public String listPojoParamForJson(@RequestBody List<User> list){
+        System.out.println("list pojo(json)参数传递 list ==> "+list);
+        return "{'module':'list pojo for json param'}";
+    }*/
+
+   /* //日期类型参数传递
+    @RequestMapping("/dataParam")
+    @ResponseBody
+    //@DateTimeFormat设定日期时间数据格式
+    public String dataParam(Date date, @DateTimeFormat(pattern = "yyyy-MM-dd") Date date1,
+                            @DateTimeFormat(pattern = "yyyy/MM/dd HH:mm:ss") Date date2){
+        System.out.println("参数传递 date ==> "+date);
+        System.out.println("参数传递 date1(yyyy-MM-dd) ==> "+date1);
+        System.out.println("参数传递 date2(yyyy/MM/dd HH:mm:ss) ==> "+date2);
+        return "{'module':data param'}";
+    }*/
+
+    /*//响应JSON数据
+    @RequestMapping("/toJsonPOJO")
+    @ResponseBody
+    public User toJsonPOJO(){
+        System.out.println("返回json对象数据");
+        User user = new User();
+        user.setName("itcast");
+        user.setAge(22);
+        return user;
+    }*/
+
+    //响应PoJo集合对象
+    @RequestMapping("/toJsonList")
+    @ResponseBody //设置当前控制器返回值作为响应体，写在类上，该类的所有方法都有该注解功能
+    public List<User> toJsonList(){
+        System.out.println("返回json数据集合");
+        User user1 = new User();
+        user1.setName("传智播客");
+        user1.setAge(15);
+
+        User user2 = new User();
+        user2.setName("黑马程序员");
+        user2.setAge(12);
+
+        List<User> userList = new ArrayList<User>();
+        userList.add(user1);
+        userList.add(user2);
+
+        return userList;
+    }
 }
